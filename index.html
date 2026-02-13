@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>随机内容小展台</title>
+    <style>
+      :root {
+        --bg-a: #ffe7c8;
+        --bg-b: #b8d2ff;
+        --glow: #ff6b6b;
+        --ink: #1c1a1a;
+        --card: #fff7eecc;
+        --shadow: rgba(21, 17, 13, 0.2);
+        --font-display: "Franklin Gothic Medium", "Trebuchet MS", sans-serif;
+        --font-body: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 45%),
+          radial-gradient(circle at 20% 80%, rgba(255, 238, 210, 0.8), transparent 55%),
+          linear-gradient(130deg, var(--bg-a), var(--bg-b));
+        font-family: var(--font-body);
+        letter-spacing: 0.01em;
+      }
+
+      .stage {
+        width: min(90vw, 860px);
+        padding: 42px 38px 46px;
+        background: var(--card);
+        border-radius: 28px;
+        box-shadow: 0 24px 60px var(--shadow);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        animation: float-in 0.8s ease-out both;
+      }
+
+      .stage::before,
+      .stage::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        opacity: 0.55;
+        filter: blur(0.5px);
+        animation: drift 10s ease-in-out infinite;
+      }
+
+      .stage::before {
+        width: 180px;
+        height: 180px;
+        background: var(--glow);
+        top: -60px;
+        right: -40px;
+      }
+
+      .stage::after {
+        width: 120px;
+        height: 120px;
+        background: #ffd166;
+        bottom: -30px;
+        left: -20px;
+        animation-delay: -3s;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+      }
+
+      .title {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 4vw, 36px);
+        margin: 0;
+        letter-spacing: 0.08em;
+      }
+
+      .stamp {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        opacity: 0.7;
+      }
+
+      .content {
+        display: grid;
+        gap: 22px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 10px;
+      }
+
+      .hero h2 {
+        margin: 0;
+        font-size: clamp(22px, 3vw, 30px);
+        font-family: var(--font-display);
+      }
+
+      .hero p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      .facts li {
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 16px;
+        padding: 14px 16px;
+        min-height: 72px;
+        box-shadow: 0 10px 24px rgba(31, 25, 19, 0.1);
+        font-size: 15px;
+        line-height: 1.4;
+        animation: rise 0.8s ease-out both;
+      }
+
+      .facts li:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+
+      .facts li:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+
+      .facts li:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(28, 26, 26, 0.08);
+        font-size: 13px;
+        letter-spacing: 0.06em;
+      }
+
+      button {
+        border: none;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: var(--glow);
+        color: #fff;
+        font-size: 15px;
+        cursor: pointer;
+        box-shadow: 0 10px 18px rgba(255, 107, 107, 0.3);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 24px rgba(255, 107, 107, 0.4);
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      @keyframes float-in {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(12px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .stage {
+          padding: 30px 24px 34px;
+        }
+
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <header>
+        <h1 class="title">随机内容小展台</h1>
+        <div class="stamp" id="stamp">更新中</div>
+      </header>
+      <section class="content">
+        <div class="hero">
+          <h2 id="headline">准备一条随机灵感</h2>
+          <p id="subline">每次刷新都会换一套色彩与短句。</p>
+        </div>
+        <ul class="facts" id="factList">
+          <li>正在拼装内容模块。</li>
+          <li>马上就绪。</li>
+          <li>请稍候。</li>
+        </ul>
+        <div class="actions">
+          <button id="refreshBtn" type="button">再来一组</button>
+          <span class="chip" id="moodChip">今日指数: 0</span>
+          <span class="chip" id="sparkChip">灵感词: --</span>
+        </div>
+      </section>
+    </main>
+    <script>
+      const palettes = [
+        { bgA: "#f7d9c4", bgB: "#b6d7ff", glow: "#ff6b6b", ink: "#2b2017", card: "#fff4e8cc" },
+        { bgA: "#fce7f3", bgB: "#a5f3fc", glow: "#0ea5e9", ink: "#0f172a", card: "#ffffffcc" },
+        { bgA: "#fde68a", bgB: "#bbf7d0", glow: "#f97316", ink: "#1f2937", card: "#fffcedcc" },
+        { bgA: "#dbeafe", bgB: "#fecaca", glow: "#8b5cf6", ink: "#1e1b4b", card: "#fef2f2cc" },
+      ];
+
+      const headlines = [
+        "凌晨三点的海风决定了配色",
+        "小小世界，随机发生",
+        "把平凡装进一口袋惊喜",
+        "今天的故事由你随机点燃",
+        "让灵感轻轻落在桌面",
+      ];
+
+      const sublines = [
+        "把一些温柔的小点子拼到一起。",
+        "这是一段没有固定节奏的短篇。",
+        "在低饱和的光线里呼吸。",
+        "一口气写下三件轻快的小事。",
+        "隔着屏幕也能感到热闹。",
+      ];
+
+      const facts = [
+        "随机词：云层、纸船、奶油、微光、风铃。",
+        "小提醒：可以把它当成今日桌面便签。",
+        "临时灵感：去阳台看看云。",
+        "随手一记：喝水、伸展、眯眼五秒。",
+        "灵感来源：一本未读完的小说。",
+        "此刻的颜色像轻轻落下的夕阳。",
+        "角落里有一盏不肯熄的灯。",
+        "一句话任务：给未来的自己留言。",
+      ];
+
+      const sparks = ["薄荷", "纸飞机", "旧唱片", "热茶", "星星", "微风", "光晕", "棉花糖"];
+
+      const headlineEl = document.getElementById("headline");
+      const sublineEl = document.getElementById("subline");
+      const factList = document.getElementById("factList");
+      const stampEl = document.getElementById("stamp");
+      const moodChip = document.getElementById("moodChip");
+      const sparkChip = document.getElementById("sparkChip");
+      const refreshBtn = document.getElementById("refreshBtn");
+
+      const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+      const pickUnique = (list, count) => {
+        const pool = [...list];
+        const chosen = [];
+        while (pool.length && chosen.length < count) {
+          const index = Math.floor(Math.random() * pool.length);
+          chosen.push(pool.splice(index, 1)[0]);
+        }
+        return chosen;
+      };
+
+      const applyPalette = (palette) => {
+        const root = document.documentElement.style;
+        root.setProperty("--bg-a", palette.bgA);
+        root.setProperty("--bg-b", palette.bgB);
+        root.setProperty("--glow", palette.glow);
+        root.setProperty("--ink", palette.ink);
+        root.setProperty("--card", palette.card);
+      };
+
+      const refreshContent = () => {
+        applyPalette(pick(palettes));
+        headlineEl.textContent = pick(headlines);
+        sublineEl.textContent = pick(sublines);
+
+        const items = pickUnique(facts, 4);
+        factList.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+
+        const now = new Date();
+        stampEl.textContent = `更新于 ${now.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
+        moodChip.textContent = `今日指数: ${Math.floor(Math.random() * 40) + 60}`;
+        sparkChip.textContent = `灵感词: ${pick(sparks)}`;
+      };
+
+      refreshBtn.addEventListener("click", refreshContent);
+      refreshContent();
+    </script>
+  </body>
+</html>
